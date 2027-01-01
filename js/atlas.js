@@ -1,6 +1,6 @@
 /* The zoomable world map. Drag, pinch, scroll or use the buttons; tap a country to pick it. */
 (function (HS) {
-  const RAD = Math.PI / 180, SEA = '#b9d6e2', LAND = '#2b414c', LINE = '#b9d6e2', PICK = '#ff3b1f', GOOD = '#1fa58f', INK = '#15262e';
+  const RAD = Math.PI / 180, SEA = '#14283f', LAND = '#dbe3ec', LINE = '#14283f', PICK = '#ff2f2f', GOOD = '#22b866', INK = '#0b1220';
   const up = (lat) => -1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * RAD)) / RAD;            // Miller projection
   const down = (y) => (Math.atan(Math.exp(-y * RAD / 1.25)) - Math.PI / 4) / 0.4 / RAD;
   const TOP = up(83.7), BOTTOM = up(-56.5), HIGH = BOTTOM - TOP;
@@ -98,17 +98,17 @@
       const plain = () => c.setTransform(d, 0, 0, d, 0, 0), map = () => c.setTransform(d * k, 0, 0, d * k, d * (W / 2 - x * k), d * (H / 2 - y * k)), X = (a) => (a - x) * k + W / 2, Y = (b) => (b - y) * k + H / 2;
       plain(); c.fillStyle = SEA; c.fillRect(0, 0, W, H); map(); c.lineJoin = 'round'; c.strokeStyle = LINE; c.lineWidth = (k > this.min * 4 ? 1.1 : 0.7) / k;
       const hot = [this.pick, this.answer], shown = places.filter((p) => p.box[2] > x - wx && p.box[0] < x + wx && p.box[3] > y - wy && p.box[1] < y + wy);
-      for (const p of shown) if (!hot.includes(p)) { c.fillStyle = p === this.hover ? '#4f6d7b' : p.own ? LAND : '#5f7a86'; c.fill(p.path, 'evenodd'); c.stroke(p.path); }
-      const special = (p, col) => { const s = 1 + 0.16 * Math.sin(this.pop * Math.PI); c.save(); c.translate(p.at[0], p.at[1]); c.scale(s, s); c.translate(-p.at[0], -p.at[1]); c.fillStyle = col; c.strokeStyle = '#fff'; c.lineWidth = 1.8 / k; c.fill(p.path, 'evenodd'); c.stroke(p.path); c.restore(); };
+      for (const p of shown) if (!hot.includes(p)) { c.fillStyle = p === this.hover ? '#ffe08a' : p.own ? LAND : '#9fb0c2'; c.fill(p.path, 'evenodd'); c.stroke(p.path); }
+      const special = (p, col) => { const s = 1 + 0.16 * Math.sin(this.pop * Math.PI); c.save(); c.translate(p.at[0], p.at[1]); c.scale(s, s); c.translate(-p.at[0], -p.at[1]); c.fillStyle = col; c.strokeStyle = INK; c.lineWidth = 1.8 / k; c.fill(p.path, 'evenodd'); c.stroke(p.path); c.restore(); };
       const right = this.answer && this.pick && this.pick.name === this.answer.name;
       if (this.pick && !right) special(this.pick, PICK); if (this.answer) special(this.answer, GOOD);
       plain();
-      for (const p of shown) if (this.dotted(p) || (hot.includes(p) && p.size * k < 12)) { const s = hot.includes(p); c.beginPath(); c.arc(X(p.at[0]), Y(p.at[1]), s ? 7 + 4 * this.pop : p === this.hover ? 6 : 4.5, 0, 7); c.fillStyle = p === this.answer ? GOOD : s ? PICK : LAND; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = s ? 2.5 : 1.5; c.stroke(); }
+      for (const p of shown) if (this.dotted(p) || (hot.includes(p) && p.size * k < 12)) { const s = hot.includes(p); c.beginPath(); c.arc(X(p.at[0]), Y(p.at[1]), s ? 7 + 4 * this.pop : p === this.hover ? 6 : 4.5, 0, 7); c.fillStyle = p === this.answer ? GOOD : s ? PICK : LAND; c.fill(); c.strokeStyle = INK; c.lineWidth = s ? 2.5 : 1.5; c.stroke(); }
       if (this.answer) {
-        const tag = (p, col, below) => { c.font = '700 15px "Instrument Sans",system-ui,sans-serif'; const w = c.measureText(p.name).width + 20, px = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, X(p.at[0]))), py = Math.max(20, Math.min(H - 20, Y(p.at[1]) + (below ? 24 : -24))); c.fillStyle = '#fff'; c.beginPath(); c.roundRect(px - w / 2, py - 14, w, 28, 14); c.fill(); c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(p.name, px, py + 1); };
+        const tag = (p, col, below) => { c.font = '700 15px Saira,system-ui,sans-serif'; const w = c.measureText(p.name).width + 20, px = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, X(p.at[0]))), py = Math.max(20, Math.min(H - 20, Y(p.at[1]) + (below ? 24 : -24))); c.fillStyle = '#fff'; c.beginPath(); c.roundRect(px - w / 2, py - 14, w, 28, 14); c.fill(); c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(p.name, px, py + 1); };
         const ring = 10 + 9 * Math.abs(Math.sin((this.beat || 0) / 17)); if (!HS.still() && this.beat < 255) { c.beginPath(); c.arc(X(this.answer.at[0]), Y(this.answer.at[1]), ring * 1.7, 0, 7); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 3; c.stroke(); }
-        if (this.pick && !right) { c.beginPath(); c.moveTo(X(this.lon), Y(up(this.lat))); c.lineTo(X(this.answer.at[0]), Y(this.answer.at[1])); c.setLineDash([7, 6]); c.strokeStyle = '#f7b500'; c.lineWidth = 3; c.stroke(); c.setLineDash([]); tag(this.pick, '#b8280f', this.pick.at[1] > this.answer.at[1]); }
-        tag(this.answer, '#0d6b5c', this.pick && !right && this.pick.at[1] <= this.answer.at[1]);
+        if (this.pick && !right) { c.beginPath(); c.moveTo(X(this.lon), Y(up(this.lat))); c.lineTo(X(this.answer.at[0]), Y(this.answer.at[1])); c.setLineDash([7, 6]); c.strokeStyle = '#ffc81f'; c.lineWidth = 3; c.stroke(); c.setLineDash([]); tag(this.pick, '#b0101a', this.pick.at[1] > this.answer.at[1]); }
+        tag(this.answer, '#0b6b36', this.pick && !right && this.pick.at[1] <= this.answer.at[1]);
       }
       if (this.cross) { c.strokeStyle = '#fff'; c.lineWidth = 5; for (const p of [0, 1]) { c.beginPath(); c.moveTo(W / 2 - 11, H / 2); c.lineTo(W / 2 + 11, H / 2); c.moveTo(W / 2, H / 2 - 11); c.lineTo(W / 2, H / 2 + 11); c.stroke(); c.strokeStyle = INK; c.lineWidth = 2; } }
     }

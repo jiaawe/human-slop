@@ -1,12 +1,12 @@
 # Human Slop: game spec
 
-A daily trivia game set in a canteen that only serves AI. You're a human sneaking in, so you have to answer like a chatbot.
+A daily trivia game set in a city for robots only. You're a human in a cardboard box, so you have to answer like a chatbot while a robot detective in a grey hat and coat follows you around.
 
 - Right answers are machine-like, so they push you towards **AI** (artificial intelligence).
-- Wrong answers expose you as **HI** (human intelligence), and you serve up human slop.
-- Each answer lands on your tray as slop. 0 points is a lumpy mess with googly eyes. 100 points is a perfect cube with a blank robot face. In between, it morphs.
+- Wrong answers expose you as **HI** (human intelligence), and the detective zaps, slops or bonks you.
+- A suspicion bar starts at 50% and moves with every answer. It always ends on your exact human percentage.
 
-Status: playable, with 30 days of questions. Look: Robot automat. How to add questions is in [README.md](README.md).
+Status: playable, with 30 days of questions. How to add questions is in [README.md](README.md).
 
 ## The daily game
 
@@ -28,6 +28,29 @@ Status: playable, with 30 days of questions. Look: Robot automat. How to add que
 | 8 | Multiple choice | Hard |
 | 9 | Rare one | As hard as you make it |
 | 10 | Short answer | Hard |
+
+## The city
+
+Twelve comic panels on one big page. The camera really travels from one to the next, and the characters take on each panel's art style as they cross into it.
+
+| Stop | Art style | How you get there |
+|---|---|---|
+| Home | Night city | |
+| 1 | Film noir | Drop by umbrella |
+| 2 | Woodblock print | Parkour |
+| 3 | Synthwave | Climb |
+| 4 | Pop art | Trampolines |
+| 5 | Cut paper | Rocket |
+| 6 | Pixel art | Zip line |
+| 7 | Art deco | Train roof |
+| 8 | Blueprint | Trapdoor |
+| 9 | Crystal mine | Mine cart |
+| 10 | Blacklight mushrooms | Vines |
+| Result | Police station | Walk, in handcuffs if suspicion is above 58% |
+
+- Questions come first: one dark panel with white text everywhere. The place only colours the border and label.
+- Nothing big moves while you read. Tap, Space or Enter skips a journey.
+- Long "by game" sessions loop through stops 1 to 10.
 
 ## Rounds and scoring
 
@@ -60,7 +83,8 @@ With no server we can't measure what other players answered. Rarity is a tier we
 
 ## Results
 
-- The AI/HI split, a rank, your own slop character, and the points for each round.
+- The AI/HI split, a rank, the total out of 1,000, and the points for each round.
+- Days in a row, days played, best and average.
 - Copy button that shares the score without spoiling answers.
 - Countdown to the next 10am.
 
@@ -96,7 +120,7 @@ localStorage only, no accounts: finished days and scores, unfinished game, strea
 
 - Plain HTML, CSS and JavaScript. No framework or build step.
 - `data/bank/` holds the questions, one file per round. `data/names.js` holds the Rare one lists and the names autocorrect knows. `data/pictures.js` holds the Squint drawings and `data/map.js` the borders.
-- `js/slop.js` is the jelly physics, `js/atlas.js` the map, `js/game.js` everything else.
+- `js/city.js` draws the twelve panels, `js/cast.js` the two characters, `js/moves.js` the journeys. `js/stage.js` runs the camera and layout, `js/atlas.js` is the map and `js/game.js` holds the rounds, points and saving.
 - The launch date is the first setting in `js/game.js`: 25 December 2026 for now, so there are leftovers to try. Change it before launch, because it decides which day is Day 1.
 - When the days run out, they start again from Day 1.
 - `?day=3` on the end of the address previews a day, on your own computer only.

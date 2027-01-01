@@ -1,6 +1,6 @@
 # Human Slop
 
-A daily trivia game where you prove you're a chatbot, not a human. Ten questions a day, new at 10am Singapore time. Free, no accounts, works on phones and computers.
+A daily trivia game where you prove you're a chatbot, not a human. A robot detective chases you through a comic-book city where every question is a new place with its own art style. Ten questions a day, new at 10am Singapore time. Free, no accounts, works on phones and computers.
 
 To play on your own computer, open `index.html`.
 
@@ -44,5 +44,5 @@ The first finds missing fields, typos and bad answers. The second also opens eve
 ## Credits
 
 - Country borders: [Natural Earth](https://www.naturalearthdata.com), public domain. Borders are simplified and aren't a statement about any dispute.
-- Fonts: Unbounded and Instrument Sans, from Google Fonts.
+- Fonts: Bangers, Bowlby One, Limelight, Permanent Marker, Press Start 2P, Saira and Tektur, from Google Fonts.
 - This is an unofficial fan project. Pokémon, Nintendo and other names belong to their owners, who have nothing to do with it.
